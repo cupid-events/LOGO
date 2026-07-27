@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הזמנה |  שופינג בגראנד קניון באר שבע</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241012;
+    --cream:#fffdfb;
+    --gold:#b3222c;
+    --gold-light:#e13b46;
+    --rose:#8f1017;
+    --line: rgba(36,16,18,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Assistant', sans-serif;
+    min-height:100vh;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  /* ambient texture */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(179,34,44,0.09), transparent 45%),
+      radial-gradient(circle at 85% 90%, rgba(179,34,44,0.07), transparent 50%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .wrap{max-width:760px; margin:0 auto; padding:0 24px; position:relative; z-index:1;}
+
+  /* ---------- HERO / TICKET ---------- */
+  .hero{padding:64px 0 32px; text-align:center;}
+  .eyebrow{
+    font-size:13px; letter-spacing:.35em; text-transform:uppercase;
+    color:var(--gold-light); opacity:0;
+    animation:rise .8s ease forwards;
+  }
+  .hero h1{
+    font-family:'Frank Ruhl Libre', serif;
+    font-weight:900;
+    font-size:clamp(38px,7vw,64px);
+    line-height:1.08;
+    margin:18px 0 8px;
+    background:linear-gradient(95deg, var(--cream), var(--gold-light) 55%, var(--rose));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    opacity:0; animation:rise .9s ease .12s forwards;
+  }
+  .hero p.sub{
+    font-size:17px; color:rgba(36,16,18,0.75); opacity:0;
+    animation:rise .9s ease .24s forwards;
+  }
+  @keyframes rise{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);} }
+
+  /* the ticket / boarding pass */
+  .ticket{
+    margin:44px 0 20px;
+    background:var(--cream);
+    border:1.5px solid var(--gold);
+    border-radius:18px;
+    display:grid;
+    grid-template-columns: 1fr auto;
+    overflow:hidden;
+    box-shadow:0 30px 60px -30px rgba(179,34,44,0.35);
+    opacity:0; animation:rise 1s ease .38s forwards;
+  }
+  .ticket-main{padding:34px 30px;}
+  .ticket-main .label{font-size:12px; letter-spacing:.25em; text-transform:uppercase; color:var(--gold); margin-bottom:6px;}
+  .ticket-main h2{font-family:'Frank Ruhl Libre', serif; font-size:26px; margin-bottom:18px; color:var(--ink);}
+  .ticket-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px 22px;}
+  .ticket-grid div span.k{display:block; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:rgba(36,16,18,0.5); margin-bottom:4px;}
+  .ticket-grid div span.v{font-size:16px; font-weight:600; color:var(--ink);}
+  .ticket-stub{
+    width:130px;
+    border-right:2px dashed var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+    background:rgba(179,34,44,0.05);
+  }
+  .ticket-stub .rot{
+    writing-mode:vertical-rl;
+    font-family:'Frank Ruhl Libre', serif;
+    font-size:14px; letter-spacing:.15em;
+    color:var(--gold);
+  }
+  .ticket-stub::before, .ticket-stub::after{
+    content:""; position:absolute; width:22px; height:22px; background:var(--cream);
+    border:1.5px solid var(--gold);
+    border-radius:50%; right:-12px;
+  }
+  .ticket-stub::before{top:-12px;}
+  .ticket-stub::after{bottom:-12px;}
+
+  @media (max-width:560px){
+    .ticket{grid-template-columns:1fr;}
+    .ticket-stub{width:100%; border-right:none; border-top:2px dashed var(--gold); padding:10px 0;}
+    .ticket-stub .rot{writing-mode:horizontal-tb;}
+    .ticket-stub::before, .ticket-stub::after{right:auto; left:20px;}
+    .ticket-stub::before{top:-12px; left:20px;}
+  }
+
+  /* ---------- MOBILE REFINEMENTS ---------- */
+  @media (max-width:600px){
+    .wrap{padding:0 16px;}
+    .hero{padding:40px 0 20px;}
+    .hero h1{font-size:clamp(30px,9vw,44px); line-height:1.15;}
+    .hero p.sub{font-size:15px; padding:0 6px;}
+    .eyebrow{font-size:11px; letter-spacing:.25em;}
+
+    .ticket{margin:30px 0 14px; border-radius:14px;}
+    .ticket-main{padding:24px 20px;}
+    .ticket-main h2{font-size:21px; margin-bottom:14px;}
+    .ticket-grid{grid-template-columns:1fr 1fr; gap:14px 12px;}
+    .ticket-grid div span.v{font-size:14.5px;}
+    .ticket-grid div span.k{font-size:10px;}
+
+    section{padding:26px 0;}
+    .section-title{font-size:21px;}
+    .lede{font-size:15.5px; line-height:1.75;}
+
+    .brands{gap:8px;}
+    .brands span{font-size:13px; padding:7px 14px;}
+
+    .rsvp{padding:24px 18px; border-radius:14px;}
+    .rsvp h3{font-size:20px;}
+    .rsvp p{font-size:13.5px;}
+
+    .field input, .field select{font-size:16px; padding:12px 12px;}
+    .attend-toggle{flex-direction:column;}
+    .attend-toggle label{padding:13px;}
+
+    .btn, .btn-ghost{font-size:15px; padding:14px 16px;}
+
+    footer{padding:28px 0 40px; font-size:12px;}
+  }
+
+  @media (max-width:380px){
+    .ticket-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:36px 0;}
+  .divider{height:1px; background:var(--line); margin:0 0 6px;}
+  .section-title{
+    font-family:'Frank Ruhl Libre', serif; font-size:26px; margin-bottom:14px; color:var(--ink);
+  }
+  .lede{font-size:16.5px; line-height:1.85; color:rgba(36,16,18,0.75); max-width:60ch;}
+
+  .brands{
+    display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;
+  }
+  .brands span{
+    border:1px solid var(--line); border-radius:999px; padding:8px 16px;
+    font-size:14px; color:var(--gold); letter-spacing:.02em;
+  }
+
+  /* ---------- RSVP ---------- */
+  .rsvp{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:34px 28px;
+    margin-top:10px;
+    box-shadow:0 20px 50px -30px rgba(179,34,44,0.25);
+  }
+  .rsvp h3{font-family:'Frank Ruhl Libre', serif; font-size:24px; margin-bottom:6px; color:var(--ink);}
+  .rsvp p{color:rgba(36,16,18,0.65); font-size:14.5px; margin-bottom:22px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block; font-size:13px; letter-spacing:.05em; color:var(--gold); margin-bottom:6px;}
+  .field input, .field select{
+    width:100%; padding:12px 14px; border-radius:10px;
+    background:#fff; border:1px solid var(--line);
+    color:var(--ink); font-family:'Assistant',sans-serif; font-size:15px;
+    outline:none; transition:border-color .2s, box-shadow .2s;
+  }
+  .field input:focus, .field select:focus{
+    border-color:var(--gold); box-shadow:0 0 0 3px rgba(179,34,44,0.18);
+  }
+
+  .attend-toggle{display:flex; gap:10px;}
+  .attend-toggle input{display:none;}
+  .attend-toggle label{
+    flex:1; text-align:center; padding:14px; border-radius:10px;
+    border:1.5px solid var(--line); cursor:pointer; font-size:15px; font-weight:600;
+    color:rgba(36,16,18,0.75); transition:all .18s;
+  }
+  .attend-toggle input:checked + label{
+    background:linear-gradient(95deg, var(--gold), var(--rose));
+    color:#fff; border-color:transparent;
+  }
+
+  .btn{
+    appearance:none; border:none; cursor:pointer;
+    padding:15px 20px; border-radius:10px; font-size:16px; font-weight:700;
+    font-family:'Assistant', sans-serif; width:100%;
+    background:linear-gradient(95deg, var(--gold), var(--rose));
+    color:#fff;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px); box-shadow:0 12px 24px -10px rgba(179,34,44,0.4);}
+  .btn:focus-visible{outline:3px solid var(--gold-light); outline-offset:3px;}
+
+  .btn-ghost{
+    background:transparent; border:1px solid var(--line); color:var(--ink);
+    margin-top:12px;
+  }
+  .btn-ghost:hover{border-color:var(--gold); box-shadow:none; transform:none;}
+
+  #status{margin-top:14px; font-size:14px; display:none;}
+  #status.ok{display:block; color:var(--rose);}
+
+  footer{
+    text-align:center; padding:40px 0 60px; color:rgba(36,16,18,0.45); font-size:13px;
+  }
+  footer .divider{margin-bottom:24px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">הזמנה אישית · רק בשבילך</div>
+    <h1> שופינג שכולו שלך</h1>
+    <p class="sub"> בגראנד קניון באר שבע — את הכי חשובה, וכל מה שתרצי הוא שלך</p>
+  </div>
+
+  <div class="ticket">
+    <div class="ticket-main">
+      <div class="label">הזמנה מיוחדת</div>
+      <h2>היום הזה שייך לך</h2>
+      <div class="ticket-grid">
+        <div><span class="k">תאריך</span><span class="v" id="ev-date">יום שלישי,27 ביולי 2026</span></div>
+        <div><span class="k">שעה</span><span class="v" id="ev-time">17:00 – 22:00</span></div>
+        <div><span class="k">מיקום</span><span class="v">גראנד קניון, באר שבע</span></div>
+        <div><span class="k">תקציב</span><span class="v">בלי הגבלות — כל מה שבא לך</span></div>
+      </div>
+    </div>
+    <div class="ticket-stub"><span class="rot">FOR YOU · GRAND CANYON</span></div>
+  </div>
+
+  <section>
+    <div class="divider"></div>
+    <div class="section-title">מה מחכה לך</div>
+    <p class="lede">
+      יום שכולו בשבילך — .
+      אני כאן ללוות אותך, לשאת שקיות, ולתת לך את המנוחה והפינוק שמגיעים לך.
+      תיקחי את הזמן, תסתובבי בין החנויות שאת אוהבת, ופשוט תיהני.
+    </p>
+    <div class="brands">
+      <span>אני איתך לכל אורך הדרך</span>
+      <span>רק את, ומה שבא לך</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="divider"></div>
+    <div class="rsvp">
+      <h3>מגיעה? 💌</h3>
+      <p>תני לי לדעת שאת בעניין — לחצי על הכפתור, ואפשר גם להוסיף את היום ליומן שלך.</p>
+
+      <form id="rsvpForm">
+        <div class="field">
+          <label for="name">השם שלך</label>
+          <input type="text" id="name" required placeholder="השם שלך">
+        </div>
+
+        <div class="field">
+          <label>מגיעה?</label>
+          <div class="attend-toggle">
+            <input type="radio" name="attend" id="yes" value="מגיעה בשמחה" checked>
+            <label for="yes">מגיעה בשמחה 🎉</label>
+            <input type="radio" name="attend" id="no" value="לא אוכל להגיע">
+            <label for="no">לא אוכל להגיע</label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn">שליחת אישור הגעה במייל</button>
+        <button type="button" class="btn btn-ghost" id="calBtn">הוספת היום ליומן שלי</button>
+        <div id="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="divider"></div>
+    מחכה לך · גראנד קניון, באר שבע 🤍
+  </footer>
+</div>
+
+<script>
+  const RSVP_EMAIL = "shimon100hajaj@gmail.com";
+  const EVENT_TITLE = "יום שופינג בשבילך - גראנד קניון באר שבע";
+  const EVENT_LOCATION = "גראנד קניון, באר שבע";
+  // Event start/end in local time — edit here if the date/time changes
+  const EVENT_START = "20260806T180000"; // 6 Aug 2026, 18:00
+  const EVENT_END   = "20260806T220000"; // 6 Aug 2026, 22:00
+
+  const form = document.getElementById('rsvpForm');
+  const status = document.getElementById('status');
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const attend = document.querySelector('input[name="attend"]:checked').value;
+
+    const subject = encodeURIComponent(`אישור הגעה: ${name} - יום שופינג בגראנד קניון`);
+    const body = encodeURIComponent(
+`אישור הגעה ליום השופינג בגראנד קניון באר שבע
+
+שם: ${name}
+סטטוס: ${attend}`
+    );
+
+    window.location.href = `mailto:${RSVP_EMAIL}?subject=${subject}&body=${body}`;
+
+    status.textContent = "נפתחת תוכנת המייל שלך עם הפרטים המוכנים לשליחה — רק לאשר שליחה ✉️";
+    status.classList.add('ok');
+  });
+
+  document.getElementById('calBtn').addEventListener('click', function(){
+    const text = encodeURIComponent(EVENT_TITLE);
+    const location = encodeURIComponent(EVENT_LOCATION);
+    const details = encodeURIComponent("יום שופינג שכולו בשבילך בגראנד קניון באר שבע");
+    const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${EVENT_START}/${EVENT_END}&details=${details}&location=${location}`;
+    window.open(url, '_blank');
+  });
+</script>
+</body>
+</html>
