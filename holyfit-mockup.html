@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOLYFIT — מוקאפ אתר</title>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600&family=Heebo:wght@300;400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFFFF; --bg2:#F7F7F5; --ink:#1A1A1A; --muted:#767676;
+    --line:#E5E5E5; --accent:#C8452D; --wa:#25D366;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#EDEDEA;font-family:'Heebo',Arial,sans-serif;color:var(--ink);padding:28px 16px 60px}
+  .wrap{max-width:1120px;margin:0 auto}
+  .pagetitle{text-align:center;font-family:'Assistant';font-weight:600;font-size:26px;margin:0 0 4px}
+  .pagesub{text-align:center;color:#8a8a85;font-size:13px;margin:0 0 30px}
+  .label{font-family:'Inter';font-size:11px;letter-spacing:2px;color:#8a8a85;margin:36px 0 10px;text-transform:uppercase}
+  .frame{background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden;position:relative;box-shadow:0 6px 24px rgba(0,0,0,.07)}
+  .en{font-family:'Inter';letter-spacing:2.5px}
+
+  /* header */
+  .annbar{background:var(--ink);color:#fff;font-size:11.5px;text-align:center;padding:8px;letter-spacing:.3px}
+  .hdr{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--line)}
+  .nav{display:flex;gap:16px;font-size:13px}
+  .logo{font-family:'Inter';font-weight:500;font-size:22px;letter-spacing:3px}
+  .icons{display:flex;gap:15px;font-size:17px}
+  .badge{position:relative;display:inline-block}
+  .badge span{position:absolute;top:-6px;left:-8px;background:var(--accent);color:#fff;font-size:9px;border-radius:50%;width:15px;height:15px;display:flex;align-items:center;justify-content:center;font-family:'Inter'}
+
+  /* hero */
+  .hero{background:var(--bg2);padding:52px 28px;text-align:center;border-bottom:1px solid var(--line)}
+  .hero .kicker{font-family:'Inter';font-size:11px;letter-spacing:3px;color:var(--muted);margin:0 0 8px}
+  .hero h1{font-family:'Assistant';font-weight:600;font-size:34px;line-height:1.25;margin:0 0 8px}
+  .hero p{color:var(--muted);font-size:14px;margin:0 0 20px}
+  .btn{display:inline-block;background:var(--ink);color:#fff;font-family:'Inter';font-size:11px;letter-spacing:2px;padding:12px 32px;text-decoration:none}
+
+  /* sections */
+  .sec{padding:26px 24px 6px}
+  .sechead{text-align:center;font-size:13px;margin:0 0 16px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .ph{background:var(--bg2);height:150px;display:flex;align-items:center;justify-content:center;position:relative;font-size:34px;color:#C9C9C4}
+  .tag{position:absolute;top:8px;right:8px;background:var(--accent);color:#fff;font-size:10px;padding:3px 8px}
+  .tag.dark{background:var(--ink)}
+  .pname{margin:8px 0 2px;font-size:12.5px}
+  .price{margin:0;font-size:12.5px}
+  .price b{color:var(--accent);font-weight:500}
+  .price s{color:var(--muted);font-size:11.5px;margin-inline-start:5px}
+  .price .reg{font-weight:500}
+  .cat{background:var(--bg2);padding:22px 10px;text-align:center}
+  .cat .e{font-family:'Inter';font-size:11px;letter-spacing:1.5px;color:var(--muted);margin:0}
+  .cat .h{margin:4px 0 0;font-size:13px}
+
+  /* trust + footer */
+  .trust{display:flex;justify-content:space-around;padding:18px 24px;margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+  .foot{display:flex;justify-content:space-between;padding:22px 24px;font-size:12px;color:var(--muted);gap:24px}
+  .foot h4{font-size:12.5px;color:var(--ink);margin:0 0 8px;font-family:'Assistant';font-weight:600}
+  .foot p{margin:0 0 5px}
+  .wa{position:absolute;bottom:18px;left:18px;width:46px;height:46px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 12px rgba(0,0,0,.2);color:#fff;font-size:24px}
+
+  /* admin */
+  .admin{display:flex;min-height:430px}
+  .side{width:172px;background:#1A1A1A;color:#9c9c9c;padding:16px 0;flex-shrink:0;font-size:12.5px}
+  .side .brand{color:#fff;font-family:'Inter';font-size:13px;letter-spacing:1.5px;padding:0 16px 16px}
+  .side .brand em{color:var(--accent);font-style:normal;font-family:'Heebo'}
+  .side div.i{padding:9px 16px}
+  .side div.i.on{background:#2a2a2a;color:#fff;border-inline-start:2px solid var(--accent)}
+  .main{flex:1;padding:20px;min-width:0}
+  .arow{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .arow h3{margin:0;font-family:'Assistant';font-weight:600;font-size:18px}
+  .abtn{background:var(--ink);color:#fff;font-size:12px;padding:8px 16px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+  .kpi{background:var(--bg2);padding:11px 13px}
+  .kpi p{margin:0;font-size:11px;color:var(--muted)}
+  .kpi b{display:block;font-size:20px;font-weight:500;margin-top:3px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
+  th{text-align:right;font-weight:400;color:var(--muted);padding:7px 5px;font-size:11.5px}
+  td{padding:9px 5px;border-top:1px solid var(--line)}
+  .pill{font-size:10.5px;padding:3px 9px;border-radius:3px}
+  .ok{background:#E8F3EA;color:#1E7A34}
+  .warn{background:#FDF3E2;color:#9A6608}
+  .bad{background:#FBEAE7;color:#B03A22}
+  .act{color:var(--muted);font-size:15px}
+  .filters{display:flex;gap:8px;margin-bottom:12px}
+  .filters input,.filters select{border:1px solid var(--line);padding:7px 10px;font-size:12px;font-family:'Heebo';background:#fff}
+  .filters input{flex:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 class="pagetitle">HOLYFIT — מוקאפ עיצובי</h1>
+  <p class="pagesub">כיוון עיצובי: מינימליסטי בהיר ואופנתי · בהשראת האתר שאושר בפגישת האפיון</p>
+
+  <p class="label">1 — דף הבית של החנות</p>
+  <div class="frame">
+    <div class="annbar">משלוח חינם בקנייה מעל ₪399 · החזרה עד 30 יום</div>
+    <div class="hdr">
+      <div class="nav"><span>נשים</span><span>גברים</span><span>מגבות</span><span>בקבוקים</span><span style="color:var(--accent)" class="en">SALE</span></div>
+      <div class="logo">HOLYFIT</div>
+      <div class="icons"><span>⌕</span><span>♡</span><span class="badge">▢<span>2</span></span><span>☺</span></div>
+    </div>
+
+    <div class="hero">
+      <p class="kicker">NEW COLLECTION 2026</p>
+      <h1>האימון מתחיל<br>בבגד הנכון</h1>
+      <p>בדים נושמים · גזרות מחמיאות · לגברים ולנשים</p>
+      <a class="btn" href="#">SHOP NOW</a>
+    </div>
+
+    <div class="sec">
+      <p class="sechead en">NEW ARRIVALS</p>
+      <div class="grid4">
+        <div>
+          <div class="ph">▤<span class="tag">20% הנחה</span></div>
+          <p class="pname">טייץ אימון נשים HIGH-RISE</p>
+          <p class="price"><b>₪159</b><s>₪199</s></p>
+        </div>
+        <div>
+          <div class="ph">▣</div>
+          <p class="pname">חולצת דריי-פיט גברים</p>
+          <p class="price"><span class="reg">₪129</span></p>
+        </div>
+        <div>
+          <div class="ph">▨</div>
+          <p class="pname">מגבת אימון מיקרופייבר</p>
+          <p class="price"><span class="reg">₪69</span></p>
+        </div>
+        <div>
+          <div class="ph">▮<span class="tag dark">חדש</span></div>
+          <p class="pname">בקבוק ספורט 750 מ״ל</p>
+          <p class="price"><span class="reg">₪59</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <p class="sechead en">OUR COLLECTIONS</p>
+      <div class="grid4">
+        <div class="cat"><p class="e">WOMEN</p><p class="h">בגדי ספורט נשים</p></div>
+        <div class="cat"><p class="e">MEN</p><p class="h">בגדי ספורט גברים</p></div>
+        <div class="cat"><p class="e">TOWELS</p><p class="h">מגבות ספורט</p></div>
+        <div class="cat"><p class="e">BOTTLES</p><p class="h">בקבוקי ספורט</p></div>
+      </div>
+    </div>
+
+    <div class="trust">
+      <span>🚚 משלוח חינם מעל ₪399</span>
+      <span>🔒 תשלום מאובטח ומוצפן</span>
+      <span>↩ החזרה עד 30 יום</span>
+      <span>💬 שירות זמין לכל שאלה</span>
+    </div>
+
+    <div class="foot">
+      <div><h4>שירות לקוחות</h4><p>אודות</p><p>צור קשר</p><p>מדריך מידות</p></div>
+      <div><h4>מידע נוסף</h4><p>תקנון האתר</p><p>מדיניות פרטיות</p><p>הצהרת נגישות</p></div>
+      <div style="flex:1"><h4>OUR STORY</h4><p style="line-height:1.6">הוליפיט נולד מתוך אמונה שבגד אימון טוב הוא לא מותרות — הוא חלק מהאימון. בדים נושמים, גזרות שעובדות, ואיכות שנשארת אחרי הכביסה העשירית.</p></div>
+    </div>
+
+    <div class="wa">✆</div>
+  </div>
+
+  <p class="label">2 — פאנל הניהול (admin.holyfit.co.il)</p>
+  <div class="frame">
+    <div class="admin">
+      <div class="side">
+        <div class="brand">HOLYFIT <em>| ניהול</em></div>
+        <div class="i">דשבורד</div>
+        <div class="i">הזמנות</div>
+        <div class="i on">מוצרים</div>
+        <div class="i">קטגוריות</div>
+        <div class="i">מלאי</div>
+        <div class="i">קופונים</div>
+        <div class="i">ביקורות</div>
+        <div class="i">לקוחות</div>
+        <div class="i">תוכן האתר</div>
+        <div class="i">הגדרות</div>
+        <div class="i">יומן פעולות</div>
+      </div>
+      <div class="main">
+        <div class="arow">
+          <h3>מוצרים</h3>
+          <span class="abtn">+ מוצר חדש</span>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><p>הכנסות החודש</p><b>₪38,940</b></div>
+          <div class="kpi"><p>הזמנות חדשות</p><b>19</b></div>
+          <div class="kpi"><p>ממתינות למשלוח</p><b>7</b></div>
+          <div class="kpi"><p style="color:var(--accent)">אזל מהמלאי</p><b style="color:var(--accent)">3</b></div>
+        </div>
+        <div class="filters">
+          <input placeholder="חיפוש מוצר...">
+          <select><option>כל הקטגוריות</option></select>
+          <select><option>כל הסטטוסים</option></select>
+        </div>
+        <table>
+          <tr><th style="width:34%">מוצר</th><th>מחיר</th><th>מלאי</th><th>סטטוס</th><th style="width:64px"></th></tr>
+          <tr><td>טייץ אימון נשים HIGH-RISE</td><td>₪159</td><td>128</td><td><span class="pill ok">פעיל</span></td><td class="act">✎ 🗑</td></tr>
+          <tr><td>חולצת דריי-פיט גברים</td><td>₪129</td><td>84</td><td><span class="pill ok">פעיל</span></td><td class="act">✎ 🗑</td></tr>
+          <tr><td>מגבת אימון מיקרופייבר</td><td>₪69</td><td style="color:#9A6608">5</td><td><span class="pill warn">מלאי נמוך</span></td><td class="act">✎ 🗑</td></tr>
+          <tr><td>בקבוק ספורט 750 מ״ל</td><td>₪59</td><td style="color:var(--accent)">0</td><td><span class="pill bad">אזל</span></td><td class="act">✎ 🗑</td></tr>
+          <tr><td>מכנס אימון קצר גברים</td><td>₪109</td><td>61</td><td><span class="pill ok">פעיל</span></td><td class="act">✎ 🗑</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
