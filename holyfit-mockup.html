@@ -84,6 +84,71 @@
   .filters{display:flex;gap:8px;margin-bottom:12px}
   .filters input,.filters select{border:1px solid var(--line);padding:7px 10px;font-size:12px;font-family:'Heebo';background:#fff}
   .filters input{flex:1}
+
+  /* ===== responsive / mobile ===== */
+  @media (max-width: 760px){
+    body{padding:18px 8px 40px}
+    .pagetitle{font-size:21px}
+    .pagesub{font-size:12px;margin-bottom:20px}
+    .label{margin:26px 0 8px;font-size:10px}
+
+    /* store header */
+    .hdr{padding:12px 14px;flex-wrap:wrap;gap:10px}
+    .nav{order:3;width:100%;justify-content:center;gap:12px;font-size:11.5px;overflow-x:auto;white-space:nowrap;padding-bottom:2px}
+    .logo{font-size:18px;letter-spacing:2px}
+    .icons{font-size:15px;gap:11px}
+    .annbar{font-size:10px;padding:7px 6px}
+
+    /* hero */
+    .hero{padding:36px 18px}
+    .hero h1{font-size:24px}
+    .hero p{font-size:12.5px}
+    .hero .kicker{font-size:10px;letter-spacing:2px}
+    .btn{font-size:10.5px;padding:11px 26px}
+
+    /* product / category grids */
+    .sec{padding:20px 14px 4px}
+    .grid4{grid-template-columns:repeat(2,1fr);gap:10px 12px}
+    .ph{height:120px;font-size:26px}
+    .pname{font-size:11.5px}
+    .price{font-size:11.5px}
+    .cat{padding:16px 8px}
+
+    /* trust bar: stack 2x2 */
+    .trust{flex-wrap:wrap;gap:10px 14px;justify-content:center;text-align:center;padding:16px 14px}
+    .trust span{width:calc(50% - 7px)}
+
+    /* footer */
+    .foot{flex-direction:column;padding:20px 16px;gap:16px}
+    .foot > div{width:100%}
+
+    .wa{width:40px;height:40px;font-size:20px;bottom:12px;left:12px}
+
+    /* admin panel */
+    .admin{flex-direction:column;min-height:0}
+    .side{width:100%;padding:10px 0;display:flex;overflow-x:auto;white-space:nowrap}
+    .side .brand{display:none}
+    .side div.i{padding:8px 12px;flex-shrink:0;border-inline-start:none;border-bottom:2px solid transparent}
+    .side div.i.on{background:transparent;border-bottom:2px solid var(--accent)}
+    .main{padding:14px}
+    .arow h3{font-size:16px}
+    .abtn{font-size:11px;padding:7px 12px}
+    .kpis{grid-template-columns:repeat(2,1fr);gap:8px}
+    .kpi{padding:9px 10px}
+    .kpi b{font-size:17px}
+    .filters{flex-wrap:wrap}
+    .filters input{flex:1 1 100%}
+    .filters select{flex:1 1 auto}
+
+    /* table: horizontal scroll so columns don't crush */
+    table{display:block;overflow-x:auto;white-space:nowrap;font-size:11.5px}
+    th,td{padding:8px 6px}
+  }
+
+  @media (max-width: 420px){
+    .grid4{grid-template-columns:repeat(2,1fr)}
+    .hero h1{font-size:21px}
+  }
 </style>
 </head>
 <body>
